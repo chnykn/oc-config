@@ -1,0 +1,158 @@
+{
+	"$schema": "https://opencode.ai/config.json",
+	"default_agent": "boss",
+	"model": "deepseek/deepseek-v4-pro",
+	"small_model": "deepseek/deepseek-v4-flash",
+	"autoupdate": false,
+	"share": "disabled",
+	"snapshot": true,
+	"lsp": true,
+	"formatter": true,
+	"permission":
+	{
+		"bash":
+		{
+			"*": "allow",
+			"rm -rf*": "ask",
+			"rm -r *": "ask",
+			"rm -f *": "ask"
+		},
+		"edit": "allow",
+		"webfetch": "allow",
+		"skill":
+		{
+			"*": "allow"
+		},
+		"task": "allow",
+		"todowrite": "allow"
+	},
+	"plugin":
+	[
+		"opencode-token-tracker",
+		"superpowers@git+https://github.com/obra/superpowers.git"
+	],
+	"mcp":
+	{
+		"codebase-memory-mcp":
+		{
+			"type": "local",
+			"command": ["codebase-memory-mcp", "--stdio"],
+			"enabled": true
+		}
+	},
+	"compaction":
+	{
+		"auto": true,
+		"prune": true,
+		"tail_turns": 9
+	},
+	"instructions":
+	[
+		"AGENTS.md"
+	],
+	"experimental":
+	{
+		"batch_tool": true
+	},
+	"agent":
+	{
+		"explore":
+		{
+			"model": "deepseek/deepseek-v4-flash",
+			"mode": "subagent"
+		},
+		"build":
+		{
+			"model": "deepseek/deepseek-v4-pro",
+			"mode": "subagent"
+		},
+		"plan":
+		{
+			"model": "deepseek/deepseek-v4-pro",
+			"mode": "subagent"
+		},
+		"general":
+		{
+			"model": "deepseek/deepseek-v4-flash"
+		},
+		"title":
+		{
+			"model": "deepseek/deepseek-v4-flash"
+		},
+		"summary":
+		{
+			"model": "deepseek/deepseek-v4-flash"
+		},
+		"compaction":
+		{
+			"model": "deepseek/deepseek-v4-flash"
+		}
+	},
+	"command":
+	{
+		"index":
+		{
+			"description": "对当前项目目录执行 codebase-memory-mcp 索引（默认 full，可指定 fast/moderate）",
+			"template": "调用 codebase-memory-mcp_index_repository 工具对当前工作目录进行索引。默认 mode 使用 full。索引完成后报告项目名、节点数、边数。"
+		},
+		"commit":
+		{
+			"description": "自动总结 git 更改并提交",
+			"template": "加载 spec-commit 技能，执行 git status 和 git diff 查看所有未提交变更，按技能规范生成中文 commit 信息，然后 git add -A 并 git commit"
+		},
+		"deep":
+		{
+			"description": "转交 builder 进行重型代码实现与复杂调试",
+			"agent": "builder",
+			"template": "请彻底且严谨地处理此任务。"
+		},
+		"quick":
+		{
+			"description": "转交 helper 处理简单轻量任务",
+			"agent": "helper",
+			"template": "请快速高效地处理此任务。"
+		},
+		"ui":
+		{
+			"description": "转交 designer 进行前端/UI 工作",
+			"agent": "designer",
+			"template": "请根据要求构建或修改 UI。"
+		},
+		"review":
+		{
+			"description": "转交 reviewer 进行彻底的代码审查",
+			"agent": "reviewer",
+			"template": "请全面彻底地审查以下代码。"
+		},
+		"plan":
+		{
+			"description": "转交 architect 进行战略规划或拆解任务",
+			"agent": "architect",
+			"template": "请为以下内容制定详细的计划与架构。"
+		},
+		"search":
+		{
+			"description": "转交 explorer 在本地代码库中进行搜索探索",
+			"agent": "explorer",
+			"template": "请在本地代码库中搜索并探索以下内容。"
+		},
+		"docs":
+		{
+			"description": "转交 librarian 进行外部网络与文档研究",
+			"agent": "librarian",
+			"template": "请查阅文档或通过网络研究以下内容。"
+		},
+		"inspect":
+		{
+			"description": "转交 inspector 进行深层代码调查和报错溯源",
+			"agent": "inspector",
+			"template": "请深度调查并找出以下问题的根本原因。"
+		},
+		"advise":
+		{
+			"description": "转交 advisor 进行咨询、方案探讨或头脑风暴",
+			"agent": "advisor",
+			"template": "请针对以下内容提供建议或进行头脑风暴。"
+		}
+	}
+}
